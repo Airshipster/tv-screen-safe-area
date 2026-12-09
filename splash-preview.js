@@ -47,6 +47,7 @@
     }
   }
   function renderMain() {
+    if (!art) return;
     draw(main, current, 720, guides.checked);
     main.setAttribute('aria-label', 'Заставка на экране ' + label);
     status.textContent = 'Формат экрана: ' + label;
