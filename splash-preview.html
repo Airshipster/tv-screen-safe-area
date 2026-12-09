@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Адаптивная заставка SciTopus TV на горизонтальных экранах.">
+  <title>SciTopus TV: адаптивная заставка</title>
+  <link rel="stylesheet" href="splash-preview.css">
+  <script defer src="splash-layout.js"></script>
+  <script defer src="splash-preview.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div><h1>SciTopus TV</h1><p>Адаптивная заставка</p></div>
+    <a href="index.html">Проверка безопасной зоны</a>
+  </header>
+  <main>
+    <section class="controls" aria-label="Формат экрана">
+      <div class="ratios" role="group" aria-label="Горизонтальные пропорции">
+        <button type="button" data-ratio="4/3">4:3</button>
+        <button type="button" data-ratio="3/2">3:2</button>
+        <button type="button" data-ratio="16/10">16:10</button>
+        <button type="button" data-ratio="16/9" aria-pressed="true">16:9</button>
+        <button type="button" data-ratio="19.5/9">19.5:9</button>
+        <button type="button" data-ratio="20/9">20:9</button>
+        <button type="button" data-ratio="21/9">21:9</button>
+        <button type="button" data-ratio="32/9">32:9</button>
+      </div>
+      <label class="custom">Свой формат <input id="custom-width" type="number" min="1" max="50" value="16" aria-label="Ширина"> : <input id="custom-height" type="number" min="1" max="50" value="9" aria-label="Высота"></label>
+      <button id="apply-custom" type="button">Показать</button>
+      <label class="guides"><input id="guides" type="checkbox"> Безопасные поля 5%</label>
+    </section>
+    <p id="status" class="status" role="status">Загружаем исходный макет…</p>
+    <section class="main-preview" aria-label="Предпросмотр выбранного формата">
+      <canvas id="main-canvas" aria-label="Заставка выбранного формата"></canvas>
+    </section>
+    <section class="compare" aria-label="Сравнение форматов">
+      <h2>Сравнение форматов</h2>
+      <div id="gallery" class="gallery"></div>
+    </section>
+    <p class="note">Размеры композиции подстраиваются под экран. Пунктир показывает запас от возможной обрезки телевизором; на настоящей заставке его нет. Ранний системный экран запуска может выглядеть иначе.</p>
+  </main>
+</body>
+</html>

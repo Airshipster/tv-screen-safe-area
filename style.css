@@ -15,6 +15,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, .upload:focus-w
 .upload:hover { color: #fff; background: #005a55; }
 #image-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .image-info { margin-left: auto; color: #52626a; font-size: 14px; }
+.splash-link { color: #006d67; font-size: 14px; }
 .language { display: flex; flex: 0 0 auto; border: 1px solid #b9c6ca; border-radius: 5px; overflow: hidden; }
 .language button { min-width: 43px; min-height: 34px; border: 0; border-radius: 0; padding: 4px 8px; }
 .language button[aria-pressed="true"] { background: #d9efeb; color: #005e58; font-weight: 700; }
