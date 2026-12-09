@@ -33,6 +33,11 @@
     context.drawImage(art.wordmark, item.brand.x, item.brand.y + 227 * brandScale, 477 * brandScale, 793 * brandScale);
     context.drawImage(art.mark, item.brand.x + 113 * brandScale, item.brand.y, 418 * brandScale, 293 * brandScale);
     context.drawImage(art.message, item.message.x, item.message.y, item.message.width, item.message.height);
+    context.fillStyle = '#99a2ad';
+    context.font = `${Math.max(12, height * .022)}px sans-serif`;
+    context.textAlign = 'right';
+    context.textBaseline = 'bottom';
+    context.fillText('0.1.47', width * .95, height * .95);
     if (showGuides) {
       context.strokeStyle = '#f9d980';
       context.lineWidth = Math.max(2, height * .004);
