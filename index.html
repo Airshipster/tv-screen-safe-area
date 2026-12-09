@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Проверка обрезки изображения и безопасной зоны для телевизионных экранов.">
+  <title>TV Screen Safe Area</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="geometry.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div><h1>TV Screen Safe Area</h1><p data-i18n="subtitle">Проверка обрезки и безопасной зоны на телевизоре</p></div>
+    <div class="language" aria-label="Language">
+      <button id="lang-ru" type="button" aria-pressed="true">RU</button>
+      <button id="lang-en" type="button" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="toolbar">
+      <label class="upload"><span data-i18n="choose">Выбрать изображение</span><input id="image-file" type="file" accept="image/*"></label>
+      <button id="sample" type="button" data-i18n="sample">Пример</button>
+      <button id="export" type="button" data-i18n="export">Скачать рамки SVG</button>
+      <span id="image-info" class="image-info" role="status"></span>
+    </div>
+    <div class="workspace">
+      <section class="artwork" aria-label="Image and crop guides">
+        <div class="artwork-shell">
+          <svg id="diagram" role="img" aria-label="Изображение с рамками форматов">
+            <image id="art-image" preserveAspectRatio="none"></image>
+            <g id="frames"></g>
+          </svg>
+        </div>
+        <p class="caption" data-i18n="cropNote">Рамки показывают обрезку при заполнении экрана по центру. Если изображение вписывается целиком, вместо обрезки могут появиться поля.</p>
+      </section>
+      <aside>
+        <h2 data-i18n="formats">Форматы экрана</h2>
+        <div id="ratios" class="ratio-list"></div>
+        <label class="margin-label" for="margin">
+          <span data-i18n="margin">Запас от края экрана</span><output id="margin-value">5%</output>
+        </label>
+        <input id="margin" type="range" min="0" max="15" value="5" step="1">
+        <div class="legend">
+          <div><span class="legend-line boundary"></span><span data-i18n="boundary">Область без обрезки</span></div>
+          <div><span class="legend-line safe"></span><span data-i18n="safe">Общая безопасная зона с запасом</span></div>
+        </div>
+        <p id="safe-size" class="dimensions" aria-live="polite"></p>
+        <h2 data-i18n="preview">Предпросмотр</h2>
+        <label class="sr-only" for="preview-ratio" data-i18n="previewSelect">Формат предпросмотра</label>
+        <select id="preview-ratio"></select>
+        <div class="preview-frame"><div id="preview" class="preview"><img id="preview-image" alt=""></div></div>
+        <p class="caption" data-i18n="privacy">Изображение остаётся на вашем устройстве. Инструмент не отправляет его на сервер.</p>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
